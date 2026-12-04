@@ -137,6 +137,18 @@
     font-weight: bold;
   }
 </style>
+<script>
+  document.querySelectorAll(".filtro").forEach((boton) => {
+    boton.addEventListener("click", () => {
+      document.querySelectorAll(".filtro")
+        .forEach((b) => b.classList.remove("activo"));
+      boton.classList.add("activo");
+      document.dispatchEvent(new CustomEvent("cambio-filtro", {
+        detail: boton.dataset.filtro
+      }));
+    });
+  });
+</script>
             <!-- FIN filters -->
 
             <!-- INICIO feed -->
