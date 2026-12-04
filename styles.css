@@ -1,0 +1,32 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #000;
+    color: #e7e9ea;
+}
+
+.app {
+    display: grid;
+    grid-template-columns: 250px 1fr 320px;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+.col-izquierda {
+    border-right: 1px solid #2f3336;
+    padding: 16px;
+}
+
+.col-central {
+    border-right: 1px solid #2f3336;
+}
+
+.col-derecha {
+    padding: 16px;
+}
