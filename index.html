@@ -24,7 +24,20 @@
 <!-- FIN sidebar -->
 
             <!-- INICIO session -->
-            <!-- FIN session -->
+<div class="session">
+    <span id="session-usuario">Invitado</span>
+    <button id="session-salir">Cerrar sesión</button>
+</div>
+<script>
+    // Maneja el usuario activo con localStorage
+    const usuario = localStorage.getItem("usuario") || "Invitado";
+    document.getElementById("session-usuario").textContent = usuario;
+    document.getElementById("session-salir").addEventListener("click", () => {
+        localStorage.removeItem("usuario");
+        location.reload();
+    });
+</script>
+<!-- FIN session -->
         </aside>
 
         <!-- COLUMNA CENTRAL -->
