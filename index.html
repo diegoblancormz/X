@@ -122,6 +122,33 @@
             <!-- FIN composer -->
 
             <!-- INICIO filters -->
+<nav class="filters">
+  <button class="filtro activo" data-filtro="para-ti">Para ti</button>
+  <button class="filtro" data-filtro="siguiendo">Siguiendo</button>
+</nav>
+<style>
+  .filters { display: flex; border-bottom: 1px solid #2f3336; }
+  .filtro {
+    flex: 1; padding: 14px; background: transparent;
+    color: #71767b; border: none; cursor: pointer;
+  }
+  .filtro.activo {
+    color: #e7e9ea; border-bottom: 3px solid #1d9bf0;
+    font-weight: bold;
+  }
+</style>
+<script>
+  document.querySelectorAll(".filtro").forEach((boton) => {
+    boton.addEventListener("click", () => {
+      document.querySelectorAll(".filtro")
+        .forEach((b) => b.classList.remove("activo"));
+      boton.classList.add("activo");
+      document.dispatchEvent(new CustomEvent("cambio-filtro", {
+        detail: boton.dataset.filtro
+      }));
+    });
+  });
+</script>
             <!-- FIN filters -->
 
             <!-- INICIO feed -->
