@@ -60,6 +60,65 @@
             <!-- FIN settings -->
 
             <!-- INICIO composer -->
+<section class="composer">
+  <textarea id="composer-texto" maxlength="280"
+    placeholder="¿Qué está pasando?"></textarea>
+  <img id="composer-vista" alt="" style="display:none; max-width:100%;">
+  <div class="composer-barra">
+    <label class="composer-imagen">
+      Imagen <input type="file" id="composer-archivo" accept="image/*" hidden>
+    </label>
+    <span id="composer-contador">0 / 280</span>
+    <button id="composer-publicar">Publicar</button>
+  </div>
+</section>
+<style>
+  .composer { padding: 16px; border-bottom: 1px solid #2f3336; }
+  .composer textarea {
+    width: 100%; height: 80px; background: transparent;
+    color: #e7e9ea; border: none; outline: none;
+    font-size: 16px; resize: none;
+  }
+  .composer-barra {
+    display: flex; align-items: center; gap: 12px;
+    justify-content: flex-end;
+  }
+  .composer-imagen { cursor: pointer; color: #1d9bf0; }
+  .composer button {
+    background: #1d9bf0; color: #fff; border: none;
+    border-radius: 20px; padding: 8px 18px; cursor: pointer;
+  }
+</style>
+<script>
+  const cTexto = document.getElementById("composer-texto");
+  const cContador = document.getElementById("composer-contador");
+  const cArchivo = document.getElementById("composer-archivo");
+  const cVista = document.getElementById("composer-vista");
+  let cImagen = "";
+  cTexto.addEventListener("input", () => {
+    cContador.textContent = cTexto.value.length + " / 280";
+  });
+  cArchivo.addEventListener("change", () => {
+    const lector = new FileReader();
+    lector.onload = () => {
+      cImagen = lector.result;
+      cVista.src = cImagen;
+      cVista.style.display = "block";
+    };
+    if (cArchivo.files[0]) lector.readAsDataURL(cArchivo.files[0]);
+  });
+  document.getElementById("composer-publicar")
+    .addEventListener("click", () => {
+      if (!cTexto.value.trim()) return;
+      document.dispatchEvent(new CustomEvent("nuevo-post", {
+        detail: { texto: cTexto.value, imagen: cImagen }
+      }));
+      cTexto.value = "";
+      cContador.textContent = "0 / 280";
+      cVista.style.display = "none";
+      cImagen = "";
+    });
+</script>
             <!-- FIN composer -->
 
             <!-- INICIO filters -->
