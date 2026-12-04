@@ -125,6 +125,38 @@
             <!-- FIN filters -->
 
             <!-- INICIO feed -->
+<section class="feed" id="feed-lista"></section>
+<style>
+  .feed-post { padding: 16px; border-bottom: 1px solid #2f3336; }
+  .feed-post b { display: block; margin-bottom: 4px; }
+  .feed-post img { max-width: 100%; border-radius: 12px; margin-top: 8px; }
+</style>
+<script>
+  const feedLista = document.getElementById("feed-lista");
+  function agregarPost(autor, texto, imagen) {
+    const post = document.createElement("article");
+    post.className = "feed-post";
+    const nombre = document.createElement("b");
+    nombre.textContent = autor;
+    const cuerpo = document.createElement("p");
+    cuerpo.textContent = texto;
+    post.append(nombre, cuerpo);
+    if (imagen) {
+      const img = document.createElement("img");
+      img.src = imagen;
+      post.append(img);
+    }
+    feedLista.prepend(post);
+  }
+  // Publicaciones de ejemplo
+  agregarPost("Ana", "Bienvenidos al prototipo de X.");
+  agregarPost("Luis", "Primer post de prueba.");
+  // Recibe lo que publica el composer
+  document.addEventListener("nuevo-post", (e) => {
+    const autor = localStorage.getItem("usuario") || "Invitado";
+    agregarPost(autor, e.detail.texto, e.detail.imagen);
+  });
+</script>
             <!-- FIN feed -->
 
             <!-- INICIO likes -->
